@@ -14,8 +14,11 @@ export default function TendersAdminPage() {
   async function login() {
     setBusy(true);
     try {
-      const res = await fetch('/tenders/api/rpc/adminOverview', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${pw.trim()}` }, body: '{}' });
-      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? 'Invalid admin password');
+      // `me` needs no database tables, so the password can be checked before migrations run.
+      const res = await fetch('/tenders/api/rpc/me', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${pw.trim()}` }, body: '{}' });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error ?? 'Could not check the password');
+      if (!json.admin) throw new Error('Wrong admin password');
       if (tm.demoRole) tm.exitDemo();
       tm.setAdminToken(pw.trim());
       setPw('');

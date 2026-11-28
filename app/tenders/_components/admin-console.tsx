@@ -28,7 +28,19 @@ export function AdminConsole() {
   const [tab, setTab] = useState<(typeof TABS)[number]>('Overview');
   const ov = useOp<Overview>('adminOverview', {});
 
-  if (ov.error) return <p className="rounded-md bg-red-50 p-4 text-sm text-red-700">{ov.error}</p>;
+  if (ov.error) {
+    const missing = /tm_|migration|schema cache|does not exist/i.test(ov.error);
+    return (
+      <div className="space-y-5">
+        <p className="rounded-md bg-amber-50 p-4 text-sm text-amber-900">
+          {missing
+            ? 'The tenders database tables are not set up yet (run Supabase migrations 006 → 009). The rest of the console works after that. You can already download a backup of the current website tables below.'
+            : ov.error}
+        </p>
+        <BackupTab />
+      </div>
+    );
+  }
   const h = ov.data?.health;
 
   return (
