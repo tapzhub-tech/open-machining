@@ -13,6 +13,7 @@ import { IMPORT_TEMPLATE_COLUMNS, parseImport } from '../_lib/import-parse';
 import { SOURCES } from '../_lib/sources';
 import { Card, Countdown, Empty, Field, FitBadge, MatchExplainer, Pill, SourceChip, Stat, btn, cx, inputCls } from './bits';
 import { useOp, useTm } from './tm-provider';
+import { OrdersTab } from './admin-orders';
 
 type Overview = {
   health: { open: number; closing7: number; pendingTenders: number; pendingBuyers: number; newRequests: number; outreachWeek: number; profiles: number; bySource: Record<string, number> };
@@ -21,7 +22,7 @@ type Overview = {
   runs: CrawlRun[];
 };
 
-const TABS = ['Overview', 'Moderation', 'Matching', 'Requests', 'Import', 'Results', 'Network profiles', 'API keys', 'Database backup'] as const;
+const TABS = ['Overview', 'Orders', 'Moderation', 'Matching', 'Requests', 'Import', 'Results', 'Network profiles', 'API keys', 'Database backup'] as const;
 
 export function AdminConsole() {
   const tm = useTm();
@@ -34,7 +35,7 @@ export function AdminConsole() {
       <div className="space-y-5">
         <p className="rounded-md bg-amber-50 p-4 text-sm text-amber-900">
           {missing
-            ? 'The tenders database tables are not set up yet (run Supabase migrations 006 → 009). The rest of the console works after that. You can already download a backup of the current website tables below.'
+            ? 'The tenders database tables are not set up yet (run Supabase migrations 006 → 010). The rest of the console works after that. You can already download a backup of the current website tables below.'
             : ov.error}
         </p>
         <BackupTab />
@@ -63,6 +64,7 @@ export function AdminConsole() {
         ))}
       </div>
       {tab === 'Overview' && <OverviewTab ov={ov.data} reload={ov.reload} />}
+      {tab === 'Orders' && <OrdersTab />}
       {tab === 'Moderation' && <ModerationTab ov={ov.data} reload={ov.reload} />}
       {tab === 'Matching' && <MatchingTab />}
       {tab === 'Requests' && <RequestsTab />}

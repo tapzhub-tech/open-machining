@@ -3,12 +3,13 @@
 
 import { ops, runOp, HttpError, type Ctx } from './service';
 import { createApiKey, installEventNotifications, opsV2, sha256Hex } from './service-v2';
+import { opsOrders } from './service-orders';
 
 let installed = false;
 function install() {
   if (installed) return;
   installed = true;
-  Object.assign(ops, opsV2);
+  Object.assign(ops, opsV2, opsOrders);
   ops.createApiKey = (ctx: Ctx, { name }: { name: string }) => createApiKey(ctx, name, sha256Hex);
   installEventNotifications();
 }

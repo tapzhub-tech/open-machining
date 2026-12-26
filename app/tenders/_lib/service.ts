@@ -1115,13 +1115,14 @@ export const ops: Record<string, Op> = {
     return { url };
   },
 
-  async uploadUrl(ctx, { filename, purpose }: { filename: string; purpose?: 'tender' | 'analysis' | 'vault' }) {
+  async uploadUrl(ctx, { filename, purpose }: { filename: string; purpose?: 'tender' | 'analysis' | 'vault' | 'order' }) {
     const role = roleOf(ctx.principal);
     if (!role) deny(401, 'Sign in required');
     if (!ctx.storage) deny(400, 'File uploads are not available in demo mode — add a link instead');
     const ext = (filename.split('.').pop() ?? '').toLowerCase();
-    if (!['pdf', 'dxf', 'dwg', 'step', 'stp', 'igs', 'iges', 'xlsx', 'xls', 'csv', 'png', 'jpg', 'jpeg', 'zip'].includes(ext)) deny(400, 'File type not allowed');
+    if (!['pdf', 'dxf', 'dwg', 'step', 'stp', 'igs', 'iges', 'xlsx', 'xls', 'csv', 'doc', 'docx', 'png', 'jpg', 'jpeg', 'zip'].includes(ext)) deny(400, 'File type not allowed');
     if ((purpose ?? 'tender') === 'tender' && ![...BUYER_ROLES, 'admin'].includes(role)) deny(403, 'Only buyers can attach tender files');
+    if (purpose === 'order' && role !== 'admin') deny(403, 'Admin only');
     const path = `${purpose ?? 'tender'}/${actorId(ctx) ?? 'admin'}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
     const { url, token } = await ctx.storage.uploadUrl(path);
     return { path, url, token };

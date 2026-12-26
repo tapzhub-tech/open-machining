@@ -175,6 +175,55 @@ export interface VaultDoc {
   created_at?: string;
 }
 
+export interface OrderFile {
+  name: string;
+  storage_path: string;
+}
+
+/** Order Open Machining receives from a customer (admin order book). */
+export interface OrderReceived {
+  id: string;
+  order_no: string;
+  company_name: string;
+  description?: string | null;
+  scope_of_work?: string | null;
+  quantity?: number | null;
+  unit?: string | null;
+  quality_notes?: string | null;
+  order_value?: number | null;
+  order_date?: string | null;
+  due_date?: string | null;
+  status: 'received' | 'in_progress' | 'delivered' | 'closed' | 'cancelled';
+  drawings: OrderFile[];
+  documents: OrderFile[];
+  notes?: string | null;
+  created_at?: string;
+  updated_at?: string;
+}
+
+/** Order Open Machining places with a vendor to fulfil part of a received order. */
+export interface OrderPlaced {
+  id: string;
+  order_no: string;
+  received_id: string;
+  vendor_id?: string | null;
+  vendor_name: string;
+  description?: string | null;
+  scope_of_work?: string | null;
+  quantity?: number | null;
+  unit?: string | null;
+  quality_notes?: string | null;
+  order_value?: number | null;
+  order_date?: string | null;
+  due_date?: string | null;
+  status: 'placed' | 'in_progress' | 'delivered' | 'accepted' | 'rejected' | 'cancelled';
+  drawings: OrderFile[];
+  documents: OrderFile[];
+  notes?: string | null;
+  created_at?: string;
+  updated_at?: string;
+}
+
 export interface ApiKey {
   id: string;
   name: string;

@@ -11,6 +11,7 @@ const TABLES: Record<Table, string> = {
   interests: 'tm_interests', outreach: 'tm_outreach', corrigenda: 'tm_corrigenda', private: 'tm_private', audit: 'tm_audit',
   crawl_runs: 'tm_crawl_runs', crawl_state: 'tm_crawl_state', vendors: 'tm_vendors', machines: 'tm_machines',
   notifications: 'tm_notifications', guarantees: 'tm_guarantees', vault: 'tm_vault', api_keys: 'tm_api_keys',
+  orders_received: 'tm_orders_received', orders_placed: 'tm_orders_placed',
 };
 // Vendor registrations are maintained outside the app for now (seeded by migration 009).
 const READ_ONLY: Table[] = ['vendors', 'machines'];

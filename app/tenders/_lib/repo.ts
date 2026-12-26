@@ -10,7 +10,9 @@ export type Table =
   | 'questions' | 'interests' | 'outreach' | 'corrigenda' | 'private' | 'audit' | 'crawl_runs' | 'crawl_state'
   | 'notifications' | 'guarantees' | 'vault' | 'api_keys'
   // vendor registrations and their machines (tm_vendors / tm_machines)
-  | 'vendors' | 'machines';
+  | 'vendors' | 'machines'
+  // admin order book (tm_orders_received / tm_orders_placed)
+  | 'orders_received' | 'orders_placed';
 
 export interface Query {
   eq?: Record<string, unknown>;

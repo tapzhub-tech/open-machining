@@ -438,5 +438,30 @@ export function makeSampleDb(): MemoryData {
       { id: 's-m3', vendor_id: 's-v2', machine_type: 'Wire EDM', mapped_subtype: 'Wire cut' },
       { id: 's-m4', vendor_id: 's-v2', machine_type: 'Surface Grinder', mapped_subtype: 'Grinding' },
     ],
+    orders_received: [
+      {
+        id: 's-or1', order_no: 'OR-DEMO-0001', company_name: 'Demo Pumps Pvt Ltd (demo)', description: 'Machined pump housings and impeller shafts',
+        scope_of_work: 'Machine 200 housings (CI FG260) and 400 shafts (EN19) to drawing; hardness test report; packing in wooden crates',
+        quantity: 600, unit: 'pcs', quality_notes: 'First-article inspection; CMM report on 5% of housings', order_value: 1850000,
+        order_date: day(-12), due_date: day(40), status: 'in_progress', drawings: [], documents: [], notes: null, created_at: at(-12),
+      },
+      {
+        id: 's-or2', order_no: 'OR-DEMO-0002', company_name: 'Demo Rail Components (demo)', description: 'Wire-cut brackets, small batch',
+        scope_of_work: '50 brackets, SS304, wire EDM + deburr', quantity: 50, unit: 'pcs', quality_notes: null, order_value: 210000,
+        order_date: day(-3), due_date: day(20), status: 'received', drawings: [], documents: [], notes: null, created_at: at(-3),
+      },
+    ],
+    orders_placed: [
+      {
+        id: 's-op1', order_no: 'OP-DEMO-0001', received_id: 's-or1', vendor_id: 's-v1', vendor_name: 'Shree Ganesh CNC Works (demo)',
+        description: 'Impeller shafts', scope_of_work: 'Turn and grind 400 shafts EN19', quantity: 400, unit: 'pcs', quality_notes: 'Hardness 28–32 HRC',
+        order_value: 640000, order_date: day(-10), due_date: day(30), status: 'in_progress', drawings: [], documents: [], notes: null, created_at: at(-10),
+      },
+      {
+        id: 's-op2', order_no: 'OP-DEMO-0002', received_id: 's-or1', vendor_id: 's-v2', vendor_name: 'Kaveri Tool Room (demo)',
+        description: 'Pump housings', scope_of_work: 'VMC machining of 200 housings', quantity: 200, unit: 'pcs', quality_notes: null,
+        order_value: 720000, order_date: day(-9), due_date: day(35), status: 'placed', drawings: [], documents: [], notes: null, created_at: at(-9),
+      },
+    ],
   };
 }
