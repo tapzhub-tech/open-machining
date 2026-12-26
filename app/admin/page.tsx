@@ -3,9 +3,18 @@
 import { useState, KeyboardEvent } from "react";
 import { Lock, Download, ShieldCheck, Loader2, LogOut, CloudDownload } from "lucide-react";
 import { EntityManager } from "@/components/admin/entity-manager";
+import { OrdersManager } from "@/components/admin/orders-manager";
 import { entities } from "@/lib/admin-entities";
 
-type Tab = keyof typeof entities;
+type Tab = keyof typeof entities | "orders";
+
+// Admin sections, in menu order.
+const TABS: { key: Tab; label: string }[] = [
+  { key: "rfqs", label: entities.rfqs.label },
+  { key: "orders", label: "Orders" },
+  { key: "vendors", label: entities.vendors.label },
+  { key: "tenders", label: entities.tenders.label },
+];
 
 export default function AdminPage() {
   const [password, setPassword] = useState("");
@@ -136,7 +145,7 @@ export default function AdminPage() {
             </div>
           </div>
           <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1" aria-label="Admin sections">
-            {(Object.keys(entities) as Tab[]).map((key) => (
+            {TABS.map(({ key, label }) => (
               <button
                 key={key}
                 onClick={() => setTab(key)}
@@ -145,7 +154,7 @@ export default function AdminPage() {
                   tab === key ? "bg-slate-100 text-slate-900" : "text-slate-300 hover:text-white"
                 }`}
               >
-                {entities[key].label}
+                {label}
               </button>
             ))}
           </nav>
@@ -164,6 +173,9 @@ export default function AdminPage() {
               {gemMessage.text}
             </p>
           )}
+          {tab === "orders" ? (
+            <OrdersManager password={password.trim()} />
+          ) : (
           <EntityManager
             key={tab}
             def={entities[tab]}
@@ -184,6 +196,7 @@ export default function AdminPage() {
                 : undefined
             }
           />
+          )}
         </main>
       </div>
     );
@@ -200,7 +213,7 @@ export default function AdminPage() {
             </div>
             <div className="text-center">
               <h1 className="text-2xl sm:text-3xl font-semibold text-white">Admin Access</h1>
-              <p className="text-sm text-slate-300 mt-1">Manage vendors, tenders and RFQs.</p>
+              <p className="text-sm text-slate-300 mt-1">Manage RFQs, orders, vendors and tenders.</p>
             </div>
           </div>
 
